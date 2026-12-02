@@ -3,6 +3,11 @@
 All notable changes to Ramify. The section for each version is shown in the
 release notes and in the in-app update banner.
 
+## [0.3.3] — 2026-12-02
+
+### Fixed
+- Zoomed out, topic text grew out of its topic and wrapped (the Mac web view keeps text at least 9 px tall). Zooming out now scales the whole map evenly; zooming in still redraws it sharp.
+
 ## [0.3.2] — 2026-11-23
 
 ### New

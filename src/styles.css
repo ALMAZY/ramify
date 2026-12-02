@@ -603,6 +603,9 @@ button {
   left: 0;
   top: 0;
 }
+#world {
+  transform-origin: 0 0;
+}
 #edges {
   position: absolute;
   left: 0;

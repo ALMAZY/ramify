@@ -521,12 +521,20 @@ export class MapView {
 
   private shown: { x: number; y: number; s: number } | null = null;
 
-  /** Pan with a transform, zoom with CSS zoom: the map is laid out and drawn
-   *  at the real zoom level, so it stays sharp instead of scaling a bitmap. */
+  /** Pan with a transform. Zooming in uses CSS zoom, so the map is laid out and
+   *  drawn at the real size and stays sharp. Zooming out uses a scale transform:
+   *  with CSS zoom the Mac web view keeps text at least 9 px tall, so small text
+   *  would grow out of its topic and wrap. */
   private paintCam(c: { x: number; y: number; s: number }) {
     this.shown = { ...c };
     this.pan.style.transform = `translate(${c.x}px, ${c.y}px)`;
-    this.world.style.zoom = String(c.s);
+    if (c.s >= 1) {
+      this.world.style.zoom = String(c.s);
+      this.world.style.transform = "";
+    } else {
+      this.world.style.zoom = "1";
+      this.world.style.transform = `scale(${c.s})`;
+    }
   }
 
   fit(instant = false) {
